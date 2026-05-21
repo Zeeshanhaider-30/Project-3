@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Move With Confidence | Footwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#991b1b', // Matching your SHOP NOW button red
+                        brandHover: '#7f1d1d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+
+    <nav class="bg-black text-white sticky top-0 z-50 px-4 md:px-8 py-4 flex items-center justify-between shadow-md">
+        <div class="text-xl font-black tracking-wider uppercase">
+            <a href="#home">Aura Wear</a>
+        </div>
+
+        <div class="hidden md:flex space-x-6 lg:space-x-8 font-semibold tracking-wide text-sm uppercase">
+            <a href="#home" class="hover:text-gray-400 transition-colors">Home</a>
+            <a href="#products" class="hover:text-gray-400 transition-colors">Products</a>
+            <a href="#male" class="hover:text-gray-400 transition-colors">Male</a>
+            <a href="#female" class="hover:text-gray-400 transition-colors">Female</a>
+            <a href="#featured" class="hover:text-gray-400 transition-colors">Featured</a>
+            <a href="#about" class="hover:text-gray-400 transition-colors">About</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <div class="relative hidden sm:block">
+                <input type="text" placeholder="Search" class="bg-transparent border border-white rounded-full py-1 px-4 pr-8 text-xs focus:outline-none w-32 focus:w-44 transition-all">
+                <i class="fas fa-search absolute right-3 top-2 text-xs"></i>
+            </div>
+            
+            <a href="#cart" class="flex items-center space-x-1 text-sm hover:text-gray-400 transition-colors">
+                <span>Cart</span>
+                <i class="fas fa-shopping-cart text-base"></i>
+            </a>
+
+            <button onclick="openModal('login-modal')" class="text-xs uppercase bg-white text-black font-bold px-3 py-1.5 rounded hover:bg-gray-200 transition-colors">Login</button>
+            <button onclick="openModal('signup-modal')" class="text-xs uppercase bg-brandRed text-white font-bold px-3 py-1.5 rounded hover:bg-brandHover transition-colors hidden sm:inline-block">Sign Up</button>
+            
+            <button onclick="toggleMobileMenu()" class="md:hidden text-xl focus:outline-none">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden fixed inset-x-0 top-[60px] bg-black text-white z-40 p-4 space-y-3 flex flex-col uppercase text-sm font-semibold tracking-wide md:hidden border-t border-gray-800">
+        <a href="#home" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-900">Home</a>
+        <a href="#products" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-900">Products</a>
+        <a href="#male" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-900">Male Collection</a>
+        <a href="#female" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-900">Female Collection</a>
+        <a href="#featured" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-900">Featured Projects</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="py-2">About</a>
+        <button onclick="toggleMobileMenu(); openModal('signup-modal')" class="w-full text-center bg-brandRed py-2 rounded mt-2">Sign Up</button>
+    </div>
+
+
+    <section id="home" class="min-h-[calc(100vh-68px)] bg-white flex flex-col md:flex-row items-center justify-between px-6 md:px-16 py-12 max-w-7xl mx-auto gap-8">
+        <div class="w-full md:w-1/2 space-y-2 text-center md:text-left order-2 md:order-1">
+            <h1 class="font-serif italic text-4xl md:text-6xl text-gray-900 leading-tight">
+                Move
+            </h1>
+            <h2 class="font-black text-5xl md:text-7xl uppercase tracking-tighter text-gray-900 leading-none">
+                WITH
+            </h2>
+            <h2 class="font-black text-4xl md:text-6xl uppercase tracking-tight text-gray-950 block pb-6">
+                CONFIDENCE
+            </h2>
+            <div class="pt-4">
+                <a href="#products" class="inline-block bg-brandRed text-white uppercase text-lg font-bold tracking-wider px-10 py-4 rounded-full shadow-lg hover:bg-brandHover transition-transform hover:-translate-y-0.5 active:translate-y-0">
+                    SHOP NOW
+                </a>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 flex justify-center order-1 md:order-2">
+            <img src="mainp.png" 
+                 alt="Featured Red Running Shoe" 
+                 class="w-full max-w-[450px] h-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.15)]">
+        </div>
+    </section>
+
+    <hr class="border-gray-200">
+
+
+    <section id="products" class="py-20 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight">All Products</h2>
+            <div class="h-1 w-20 bg-brandRed mx-auto mt-3"></div>
+            <p class="text-gray-500 mt-4 max-w-md mx-auto text-sm">Explore our complete premium footwear lineup engineered for performance and comfort.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <span class="absolute top-3 left-3 bg-red-100 text-brandRed text-[10px] font-bold px-2 py-0.5 rounded">Trending</span>
+                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Air Zoom Sport</h3>
+                <p class="text-xs text-gray-400 mb-2">Unisex Running</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$120.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Classic White Swift</h3>
+                <p class="text-xs text-gray-400 mb-2">Casual Sneaker</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$95.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Volt Street Edition</h3>
+                <p class="text-xs text-gray-400 mb-2">Lifestyle</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$140.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <span class="absolute top-3 left-3 bg-black text-white text-[10px] font-bold px-2 py-0.5 rounded">New</span>
+                <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Retro High Top</h3>
+                <p class="text-xs text-gray-400 mb-2">Basketball Classics</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$110.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Crimson Track Elite</h3>
+                <p class="text-xs text-gray-400 mb-2">Professional Trainer</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$165.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Stealth Black Onyx</h3>
+                <p class="text-xs text-gray-400 mb-2">Performance Running</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$130.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Clay Court Hybrid</h3>
+                <p class="text-xs text-gray-400 mb-2">Tennis / Training</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$115.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow relative group">
+                <img src="prod.png" alt="Product" class="w-full h-40 object-contain mb-4">
+                <h3 class="font-bold text-sm text-gray-800 line-clamp-1">Ivory Cloud Walker</h3>
+                <p class="text-xs text-gray-400 mb-2">Daily Walking</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-brandRed text-sm">$89.00</span>
+                    <button class="bg-black text-white text-xs p-2 rounded-full hover:bg-brandRed transition-colors"><i class="fas fa-shopping-basket"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="male" class="bg-gray-100 py-20 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight">Men's Collection</h2>
+                <div class="h-1 w-20 bg-brandRed mx-auto mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Alpha Runner Red</h4>
+                    <span class="text-xs text-brandRed font-bold">$129</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Neon Volt Speed</h4>
+                    <span class="text-xs text-brandRed font-bold">$135</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Shadow Core Track</h4>
+                    <span class="text-xs text-brandRed font-bold">$145</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Retro Ochre Pro</h4>
+                    <span class="text-xs text-brandRed font-bold">$110</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Vintage Yellow High</h4>
+                    <span class="text-xs text-brandRed font-bold">$99</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Vibrant Urban Bold</h4>
+                    <span class="text-xs text-brandRed font-bold">$150</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="causals-.png" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Ocean Breeze Casuals</h4>
+                    <span class="text-xs text-brandRed font-bold">$85</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Retro Colorblock</h4>
+                    <span class="text-xs text-brandRed font-bold">$120</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=300&q=80" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Midnight Strider</h4>
+                    <span class="text-xs text-brandRed font-bold">$115</span>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="canvas.jpg" alt="Men Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Classic Gold Canvas</h4>
+                    <span class="text-xs text-brandRed font-bold">$95</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="female" class="bg-white py-20 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight">Women's Collection</h2>
+                <div class="h-1 w-20 bg-brandRed mx-auto mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Pastel Unicorn Luxe</h4>
+                    <span class="text-xs text-brandRed font-bold">$140</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Polka Dots Cozy Point</h4>
+                    <span class="text-xs text-brandRed font-bold">$89</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Retro Platform Colorway</h4>
+                    <span class="text-xs text-brandRed font-bold">$160</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Air Pink Pro Sprinter</h4>
+                    <span class="text-xs text-brandRed font-bold">$125</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Minimalist Blush Walker</h4>
+                    <span class="text-xs text-brandRed font-bold">$75</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Gilded Charcoal Runner</h4>
+                    <span class="text-xs text-brandRed font-bold">$135</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Crimson Court Pro</h4>
+                    <span class="text-xs text-brandRed font-bold">$118</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Tan Suede Urban Trek</h4>
+                    <span class="text-xs text-brandRed font-bold">$105</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Amber Sportlite</h4>
+                    <span class="text-xs text-brandRed font-bold">$110</span>
+                </div>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-3 shadow-sm hover:shadow transition-all text-center">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" alt="Women Product" class="w-full h-32 object-contain mx-auto mb-2">
+                    <h4 class="font-bold text-xs text-gray-800 truncate">Infrared Air Low</h4>
+                    <span class="text-xs text-brandRed font-bold">$125</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="featured" class="bg-gray-900 text-white py-20 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-brandRed text-xs font-bold uppercase tracking-widest block mb-2">Special Collaborations</span>
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Projects</h2>
+                <div class="h-1 w-20 bg-brandRed mx-auto mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <div class="group relative overflow-hidden rounded-2xl bg-gray-800 border border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Project Eco" class="w-full h-64 md:h-80 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80">
+                    <div class="p-6">
+                        <span class="text-xs text-brandRed font-mono font-bold">PROJECT 01 // ECO-KNIT</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Sustainable Athletic Wear initiative</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">Developing zero-waste 3D knitted mesh uppers built completely out of ocean plastics. Exceptional structural elasticity with minimum production emissions.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl bg-gray-800 border border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80" alt="Project Kinetic" class="w-full h-64 md:h-80 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80">
+                    <div class="p-6">
+                        <span class="text-xs text-brandRed font-mono font-bold">PROJECT 02 // KINETIC-FOAM</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Energy Return Cushioning System</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">Testing modern reactive polymer geometry that recycles impact tension directly into forward acceleration. Engineered specifically for marathons and impact protection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="about" class="py-24 px-4 md:px-8 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4 relative">
+                    <div class="absolute inset-0 bg-red-50 -m-6 rounded-3xl -rotate-2 z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1440151050977-247552660a3b?auto=format&fit=crop&w=400&q=80" alt="Studio design" class="w-full h-48 object-cover rounded-xl shadow-md z-10 mt-6">
+                    <img src="https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?auto=format&fit=crop&w=400&q=80" alt="Shoe sketching" class="w-full h-56 object-cover rounded-xl shadow-md z-10">
+                    <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=400&q=80" alt="Finished shoe model" class="w-full h-52 object-cover rounded-xl shadow-md col-span-2 z-10">
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-brandRed font-black text-xs uppercase tracking-widest block">Our Core Journey</span>
+                    <h2 class="text-4xl font-black uppercase text-gray-950 tracking-tight leading-none">Crafting Confidence From The Ground Up</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Founded with a progressive purpose, we look past fast aesthetics to create structured technical wear. We believe every motion deserves uncompromising stabilization, balanced load control, and deliberate elegance.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl">
+                            <div class="bg-brandRed text-white p-2 rounded-lg text-xs"><i class="fas fa-microscope"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-900">Biomechanical Build</h4>
+                                <p class="text-xs text-gray-500 mt-1">Formed around actual muscular kinetics to lower injury tendencies.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl">
+                            <div class="bg-brandRed text-white p-2 rounded-lg text-xs"><i class="fas fa-leaf"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-900">Eco Framework</h4>
+                                <p class="text-xs text-gray-500 mt-1">Sourcing verified upcycled components with trace emissions tracks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-black text-gray-400 text-xs py-8 px-4 border-t border-gray-900 text-center">
+        <p>&copy; 2026 Stride Footwear Inc. All rights reserved.</p>
+    </footer>
+
+
+    <div id="login-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl relative">
+            <button onclick="closeModal('login-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-black text-lg"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-black uppercase text-gray-950 mb-1">Welcome Back</h3>
+            <p class="text-gray-400 text-xs mb-6">Login to access your custom profile panel.</p>
+            <form onsubmit="event.preventDefault();" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase font-bold text-gray-500 mb-1">Email Address</label>
+                    <input type="email" placeholder="name@example.com" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brandRed">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase font-bold text-gray-500 mb-1">Password</label>
+                    <input type="password" placeholder="••••••••" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brandRed">
+                </div>
+                <button type="submit" class="w-full bg-black text-white uppercase font-bold text-xs py-3 rounded-lg tracking-wider hover:bg-brandRed transition-colors pt-2">Sign In</button>
+            </form>
+            <p class="text-center text-gray-500 text-xs mt-4">New to our platform? <button onclick="closeModal('login-modal'); openModal('signup-modal')" class="text-brandRed font-bold underline ml-1">Create account</button></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl relative">
+            <button onclick="closeModal('signup-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-black text-lg"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-black uppercase text-gray-950 mb-1">Join Stride</h3>
+            <p class="text-gray-400 text-xs mb-6">Register your account details below.</p>
+            <form onsubmit="event.preventDefault();" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase font-bold text-gray-500 mb-1">Full Name</label>
+                    <input type="text" placeholder="John Doe" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brandRed">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase font-bold text-gray-500 mb-1">Email Address</label>
+                    <input type="email" placeholder="name@example.com" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brandRed">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase font-bold text-gray-500 mb-1">Password</label>
+                    <input type="password" placeholder="Min. 8 characters" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brandRed">
+                </div>
+                <button type="submit" class="w-full bg-brandRed text-white uppercase font-bold text-xs py-3 rounded-lg tracking-wider hover:bg-brandHover transition-colors">Register Now</button>
+            </form>
+            <p class="text-center text-gray-500 text-xs mt-4">Already registered? <button onclick="closeModal('signup-modal'); openModal('login-modal')" class="text-brandRed font-bold underline ml-1">Log in</button></p>
+        </div>
+    </div>
+
+
+    <script>
+        // Toggle Mobile Navigation Drawer Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Open Modal Controller
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Turn off screen background scroll
+        }
+
+        // Close Modal Controller
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Turn on screen background scroll
+        }
+
+        // Auto close modals if clicked outside content window box wrapper area
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('login-modal');
+            const signupModal = document.getElementById('signup-modal');
+            if (event.target === loginModal) closeModal('login-modal');
+            if (event.target === signupModal) closeModal('signup-modal');
+        }
+    </script>
+</body>
+</html>
